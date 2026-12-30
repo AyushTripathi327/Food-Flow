@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Rider Location</title>
+</head>
+<body>
+
+    <h2>Update Rider Location</h2>
+
+    <form id="locationForm">
+
+        <label>Rider ID:</label>
+        <input type="number" id="riderId" required>
+
+        <br><br>
+
+        <label>Latitude:</label>
+        <input type="number" step="any" id="latitude" required>
+
+        <br><br>
+
+        <label>Longitude:</label>
+        <input type="number" step="any" id="longitude" required>
+
+        <br><br>
+
+        <button type="submit">Update Location</button>
+
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+        document.getElementById("locationForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const riderId = document.getElementById("riderId").value;
+            const latitude = document.getElementById("latitude").value;
+            const longitude = document.getElementById("longitude").value;
+
+            const response = await fetch("/api/riders/" + riderId + "/location", {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    latitude: latitude,
+                    longitude: longitude
+                })
+            });
+
+            const data = await response.json();
+
+            document.getElementById("result").innerText = data.message;
+        });
+    </script>
+
+</body>
+</html>

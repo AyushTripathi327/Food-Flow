@@ -1,0 +1,108 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  phone     String?
+  role      String   @default("CUSTOMER")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  cart      Cart?
+  orders   Order[]
+}
+model Rider {
+  id                Int      @id @default(autoincrement())
+  name              String
+  email             String   @unique
+  password          String
+  phone             String
+  vehicleType       String
+  vehicleNumber     String
+  drivingLicence    String
+  status            String   @default("PENDING")
+  createdAt         DateTime @default(now())
+  latitude          Float?
+  longitude            Float?
+  orders             Order[]
+}
+model Cart {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @unique
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id])
+  items     CartItem[]
+}
+model CartItem {
+  id         Int      @id @default(autoincrement())
+  cartId     Int
+  menuItemId Int
+  quantity   Int      @default(1)
+
+  cart       Cart     @relation(fields: [cartId], references: [id])
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id])
+}
+model Order {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  totalAmount Float
+  status      String   @default("PENDING")
+  riderId Int?
+  rider      Rider? @relation(fields: [riderId], references: [id])
+  createdAt   DateTime @default(now())
+
+  user        User     @relation(fields: [userId], references: [id])
+  items       OrderItem[]
+  paymentMethod String       @default("COD")
+  paymentStatus String    @default("PENDING")
+
+}
+model OrderItem {
+  id         Int   @id @default(autoincrement())
+  orderId    Int
+  menuItemId Int
+  quantity   Int
+  price      Float
+
+  order      Order    @relation(fields: [orderId], references: [id])
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id])
+}
+model Restaurant {
+  id          Int      @id @default(autoincrement())
+  name        String
+  address     String
+  phone       String
+  description String?
+  image       String?
+  createdAt   DateTime @default(now())
+
+  menuItems   MenuItem[]
+}
+model MenuItem {
+  id           Int      @id @default(autoincrement())
+  name         String
+  description  String?
+  price        Float
+  image        String?
+  restaurantId Int
+
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+
+  createdAt    DateTime @default(now())
+  cartItems    CartItem[]
+  orderItems   OrderItem[]
+}

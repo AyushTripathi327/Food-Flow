@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodFlow Restaurants</title>
+</head>
+<body>
+
+    <h2>FoodFlow - Restaurant List</h2>
+
+    <button onclick="loadRestaurants()">Refresh Restaurants</button>
+
+    <div id="restaurantList"></div>
+
+    <script>
+        async function loadRestaurants() {
+            const restaurantList = document.getElementById("restaurantList");
+
+            try {
+                const response = await fetch("/api/restaurants");
+                const data = await response.json();
+
+                restaurantList.innerHTML = "";
+
+                if (data.restaurants.length === 0) {
+                    restaurantList.textContent = "No restaurants found.";
+                    return;
+                }
+
+                data.restaurants.forEach(function (restaurant) {
+                    const item = document.createElement("div");
+
+                    item.innerHTML = `
+                        <h3>${restaurant.name}</h3>
+                        <p>Address: ${restaurant.address}</p>
+                        <p>Phone: ${restaurant.phone}</p>
+                        <p>Description: ${restaurant.description || ""}</p>
+                        <hr>
+                    `;
+
+                    restaurantList.appendChild(item);
+                });
+
+            } catch (error) {
+                restaurantList.textContent = "Unable to load restaurants.";
+            }
+        }
+
+        loadRestaurants();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Approve Rider</title>
+</head>
+<body>
+
+    <h2>Approve Rider</h2>
+
+    <form id="approveForm">
+        <label>Rider ID:</label>
+        <input type="number" id="riderId" required>
+
+        <button type="submit">Approve Rider</button>
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+        document.getElementById("approveForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const riderId = document.getElementById("riderId").value;
+
+            const response = await fetch("/api/riders/" + riderId + "/approve", {
+                method: "PUT"
+            });
+
+            const data = await response.json();
+
+            document.getElementById("result").innerText = data.message;
+        });
+    </script>
+
+</body>
+</html>

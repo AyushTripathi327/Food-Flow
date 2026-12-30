@@ -1,0 +1,78 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Rider Map</title>
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <style>
+        #map {
+            height: 500px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Admin - Rider Live Location</h2>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        const map = L.map("map").setView([20.5937, 78.9629], 5);
+
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: "&copy; OpenStreetMap contributors"
+        }).addTo(map);
+
+        let riderMarker = null;
+
+        function loadRiderLocation() {
+
+            fetch("http://localhost:5000/api/riders/profile/1")
+                .then(response => response.json())
+                .then(data => {
+
+                    const rider = data.rider;
+
+                    const latitude = rider.latitude;
+                    const longitude = rider.longitude;
+
+                    if (latitude == null || longitude == null) {
+                        return;
+                    }
+
+                    if (riderMarker == null) {
+
+                        riderMarker = L.marker([latitude, longitude])
+                            .addTo(map)
+                            .bindPopup("Rider: " + rider.name);
+
+                    } else {
+
+                        riderMarker.setLatLng([latitude, longitude]);
+
+                    }
+
+                    map.setView([latitude, longitude], 15);
+
+                })
+                .catch(error => {
+                    console.log("Location error:", error);
+                });
+        }
+
+        loadRiderLocation();
+
+        setInterval(loadRiderLocation, 5000);
+    </script>
+
+</body>
+</html>

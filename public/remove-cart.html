@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodFlow - Remove Cart Item</title>
+</head>
+<body>
+
+    <h2>Remove Item from Cart</h2>
+
+    <form id="removeCartForm">
+
+        <input type="number" id="cartItemId" placeholder="Cart Item ID" required>
+        <br><br>
+
+        <button type="submit">Remove Item</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        const removeCartForm = document.getElementById("removeCartForm");
+
+        removeCartForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const cartItemId = document.getElementById("cartItemId").value;
+
+            const response = await fetch("/api/cart/" + cartItemId, {
+                method: "DELETE"
+            });
+
+            const data = await response.json();
+
+            document.getElementById("message").innerText = data.message;
+        });
+    </script>
+
+</body>
+</html>

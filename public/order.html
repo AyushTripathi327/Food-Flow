@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodFlow - Place Order</title>
+</head>
+<body>
+
+    <h2>Place Your Order</h2>
+
+    <form id="orderForm">
+
+        <input type="number" id="userId" placeholder="User ID" required>
+        <br><br>
+
+        <button type="submit">Place Order</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        const orderForm = document.getElementById("orderForm");
+
+        orderForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const userId = document.getElementById("userId").value;
+
+            const response = await fetch("/api/orders", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    userId: userId
+                })
+            });
+
+            const data = await response.json();
+
+            document.getElementById("message").innerText = data.message;
+        });
+    </script>
+
+</body>
+</html>

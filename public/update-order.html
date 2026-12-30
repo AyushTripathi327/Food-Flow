@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Order Status</title>
+</head>
+<body>
+
+    <h2>Update Order Status</h2>
+
+    <form id="orderForm">
+        <label>Order ID:</label>
+        <input type="number" id="orderId" required>
+
+        <br><br>
+
+        <label>New Status:</label>
+        <select id="status">
+            <option value="CONFIRMED">CONFIRMED</option>
+            <option value="PREPARING">PREPARING</option>
+            <option value="OUT_FOR_DELIVERY">OUT_FOR_DELIVERY</option>
+            <option value="DELIVERED">DELIVERED</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Update Status</button>
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+        document.getElementById("orderForm").addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const orderId = document.getElementById("orderId").value;
+            const status = document.getElementById("status").value;
+
+            const response = await fetch("/api/orders/" + orderId + "/status", {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    status: status
+                })
+            });
+
+            const data = await response.json();
+
+            document.getElementById("result").innerText = data.message;
+        });
+    </script>
+
+</body>
+</html>

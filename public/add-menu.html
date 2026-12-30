@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodFlow - Add Menu Item</title>
+</head>
+<body>
+
+    <h2>Add Food Item</h2>
+
+    <form id="menuForm">
+        <input type="text" id="name" placeholder="Food Name" required>
+        <br><br>
+
+        <input type="text" id="description" placeholder="Description">
+        <br><br>
+
+        <input type="number" id="price" placeholder="Price" required>
+        <br><br>
+
+        <input type="text" id="image" placeholder="Image URL">
+        <br><br>
+
+        <input type="number" id="restaurantId" placeholder="Restaurant ID" required>
+        <br><br>
+
+        <button type="submit">Add Food Item</button>
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        const menuForm = document.getElementById("menuForm");
+
+        menuForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const menuData = {
+                name: document.getElementById("name").value,
+                description: document.getElementById("description").value,
+                price: document.getElementById("price").value,
+                image: document.getElementById("image").value,
+                restaurantId: document.getElementById("restaurantId").value
+            };
+
+            const response = await fetch("/api/menu", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(menuData)
+            });
+
+            const data = await response.json();
+
+            document.getElementById("message").innerText = data.message;
+        });
+    </script>
+
+</body>
+</html>

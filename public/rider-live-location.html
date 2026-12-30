@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rider Live Location</title>
+</head>
+<body>
+
+    <h2>Rider Live Location</h2>
+
+    <button onclick="startTracking()">Start Location</button>
+
+    <p id="status">Location not started</p>
+    <p id="latitude">Latitude: Not available</p>
+    <p id="longitude">Longitude: Not available</p>
+
+    <script>
+        const riderId = 1;
+        function startTracking() {
+
+            if (!navigator.geolocation) {
+                document.getElementById("status").innerText =
+                    "Geolocation is not supported";
+                return;
+            }
+
+            navigator.geolocation.watchPosition(
+                function (position) {
+
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+
+                    document.getElementById("status").innerText =
+                        "Location tracking active";
+
+                    document.getElementById("latitude").innerText =
+                        "Latitude: " + latitude;
+
+                    document.getElementById("longitude").innerText =
+                        "Longitude: " + longitude;
+                        fetch(`http://localhost:5000/api/riders/${riderId}/location`, {
+    method: "PUT",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        latitude: latitude,
+        longitude: longitude
+    })
+})
+.then(response => response.json())
+.then(data => {
+    console.log("Location saved:", data);
+})
+.catch(error => {
+    console.log("Location error:", error);
+});
+                },
+
+                function (error) {
+                    document.getElementById("status").innerText =
+                        error.message;
+                }
+            );
+        }
+    </script>
+
+</body>
+</html>

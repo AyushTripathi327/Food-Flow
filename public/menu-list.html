@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodFlow - Menu List</title>
+</head>
+<body>
+
+    <h2>Food Menu</h2>
+
+    <div id="menuList"></div>
+
+    <script>
+        async function loadMenu() {
+            const response = await fetch("/api/menu");
+            const data = await response.json();
+
+            const menuList = document.getElementById("menuList");
+
+            menuList.innerHTML = "";
+
+            data.menuItems.forEach(function (item) {
+                const foodItem = document.createElement("div");
+
+                foodItem.innerHTML = `
+                    <h3>${item.name}</h3>
+                    <p>${item.description || ""}</p>
+                    <p>Price: ₹${item.price}</p>
+                    <p>Restaurant ID: ${item.restaurantId}</p>
+                    <hr>
+                `;
+
+                menuList.appendChild(foodItem);
+            });
+        }
+
+        loadMenu();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodFlow - Add to Cart</title>
+</head>
+<body>
+
+    <h2>Add Item to Cart</h2>
+
+    <form id="cartForm">
+
+        <input type="number" id="userId" placeholder="User ID" required>
+        <br><br>
+
+        <input type="number" id="menuItemId" placeholder="Menu Item ID" required>
+        <br><br>
+
+        <input type="number" id="quantity" placeholder="Quantity" value="1" required>
+        <br><br>
+
+        <button type="submit">Add to Cart</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        const cartForm = document.getElementById("cartForm");
+
+        cartForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const cartData = {
+                userId: document.getElementById("userId").value,
+                menuItemId: document.getElementById("menuItemId").value,
+                quantity: document.getElementById("quantity").value
+            };
+
+            const response = await fetch("/api/cart", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(cartData)
+            });
+
+            const data = await response.json();
+
+            document.getElementById("message").innerText = data.message;
+        });
+    </script>
+
+</body>
+</html>
